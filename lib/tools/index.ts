@@ -9,6 +9,9 @@ import { registerMajorEventTools } from "./major-events";
 import { registerSecuritiesRegTools } from "./securities-reg";
 import { registerWorkflowTools } from "./workflows";
 import { registerDocumentTools } from "./document";
+import { registerEcosTools } from "./krdata-ecos";
+import { registerFisisTools } from "./krdata-fisis";
+import { registerFscTools } from "./krdata-fsc";
 
 function registerConfigTools(server: McpServer) {
   // Each MCP request runs on a fresh server with no session state, so a key
@@ -70,4 +73,8 @@ export function registerAllTools(server: McpServer) {
   registerMajorEventTools(server);     // Major corporate events
   registerSecuritiesRegTools(server);  // Securities registration statements
   registerDocumentTools(server);
+  // 국내 공공 금융데이터 (키는 Vercel 환경변수: ECOS_API_KEY, FISIS_API_KEY, DATA_GO_KR_API_KEY)
+  registerEcosTools(server);           // 한국은행 ECOS
+  registerFisisTools(server);          // 금감원 FISIS
+  registerFscTools(server);            // 공공데이터포털 금융위원회 + krdata_status
 }

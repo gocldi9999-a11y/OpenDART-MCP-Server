@@ -104,3 +104,34 @@
 ### 날짜 형식
 - `bgn_de`, `end_de`: YYYYMMDD (예: "20240101")
 - `bsns_year`: YYYY (예: "2024")
+
+---
+
+# 국내 공공 금융데이터 도구 (ECOS · FISIS · 공공데이터포털)
+
+키는 Vercel 환경변수로만 설정합니다(이 저장소는 공개 저장소): `ECOS_API_KEY`, `FISIS_API_KEY`, `DATA_GO_KR_API_KEY`.
+대량 내보내기: `GITHUB_EXPORT_TOKEN`(fine-grained, 대상 저장소 Contents 읽기·쓰기), `GITHUB_EXPORT_REPO`(owner/repo), 선택 `GITHUB_EXPORT_BRANCH`(기본 main).
+설정 확인: `krdata_status`
+
+| 상황 | 도구 |
+|------|------|
+| 금리·환율·거시 시계열 (여러 계열을 날짜별 표로) | `ecos_get_series` |
+| ECOS 통계표·항목코드 찾기 | `ecos_search_stats` |
+| 100대 통계지표 최신값 | `ecos_key_statistics` |
+| FISIS 금융회사 코드 (H 생명, I 손해) | `fisis_search_company` |
+| FISIS 통계표 목록 (RBC·손익·재무상태 등) | `fisis_list_statistics` |
+| FISIS 값 — 여러 회사·기간 일괄 | `fisis_get_statistics` |
+| 주가 시계열 | `fsc_stock_price` |
+| 법인등록번호(crno)·기업개요 | `fsc_corp_lookup` |
+| 회사별 발행 채권(신종·후순위 등) | `fsc_bond_issues` |
+| 그 밖의 금융위원회 API | `fsc_query` |
+
+## 출력 방식
+- `output: "inline"` (기본): 대화창에 CSV로 표시, `max_rows`까지(기본 300)
+- `output: "export"`: 전체를 CSV(UTF-8 BOM)로 `GITHUB_EXPORT_REPO`의 `exports/YYYY-MM-DD/` 에 저장하고 경로 반환 — 수백 행 이상, 엑셀 작업용
+
+## 참고
+- ECOS 817Y002(시장금리 일별): 010200000 국고채3년, 010300000 회사채3년 AA-, 010320000 회사채3년 BBB-
+- FISIS는 IFRS17 전환으로 "(22.12월 이전)" / "(23.3월 이후)" 표가 나뉨 — 기간에 맞는 표 선택
+- 금융위원회 V2 API는 오퍼레이션 이름 끝에 `_V2` (예: getStockPriceInfo_V2)
+- 주가는 영업일 기준 하루 늦게 반영
