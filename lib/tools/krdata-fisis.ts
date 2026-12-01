@@ -50,7 +50,7 @@ export function registerFisisTools(server: McpServer) {
     {
       title: "FISIS 통계표 목록",
       description: `FISIS 권역별 통계표 목록(list_no)을 반환합니다. ${PART_HELP}.
-생명보험 예: SH021 자본적정성, SH148 RBC 비율, SH142 주요손익현황, SH150/SH151 요약재무상태표(23.3월 이후), SH154 요약손익계산서(23.3월 이후), SH166 보험료수입(23.3월 이후), SH114 경영효율지표.
+생명보험 예: SH021 자본적정성(지급여력비율, 23년 이후 K-ICS 포함), SH148 RBC 비율(보도자료통계, 22년 이전 RBC 기준), SH142 주요손익현황, SH150/SH151 요약재무상태표(23.3월 이후), SH154 요약손익계산서(23.3월 이후), SH166 보험료수입(23.3월 이후), SH114 경영효율지표.
 IFRS17 전환 때문에 "(22.12월 이전)"과 "(23.3월 이후)" 표가 나뉘어 있으니 기간에 맞는 표를 고르세요.`,
       inputSchema: {
         lrg_div: z.string().min(1).max(2).describe("권역 대분류 코드 (예: H, I)"),
@@ -92,7 +92,8 @@ IFRS17 전환 때문에 "(22.12월 이전)"과 "(23.3월 이후)" 표가 나뉘�
 - 값 열 이름은 통계표 설명(description)의 항목명으로 바뀝니다(a→"임직원수" 등)
 - account_keyword로 계정 필터 (예: "지급여력비율", "당기순이익")
 - layout=wide: 계정·회사별 행 × 기준월 열 (값 열이 1개인 표에서만)
-예) 생보사 전체 RBC비율 3년 분기: list_no=SH148, part_div=H, term=Q, start_ym=202309, end_ym=202509, output=export`,
+예) 생보사 전체 지급여력(자본적정성) 3년 분기: list_no=SH021, part_div=H, term=Q, start_ym=202309, end_ym=202609, output=export
+※ SH148(RBC 비율)은 K-ICS 도입(2023) 이전 기간용`,
       inputSchema: {
         list_no: z.string().describe("통계표 번호 (예: SH148)"),
         finance_cds: z.array(z.string()).max(60).optional().describe("금융회사코드 목록"),
