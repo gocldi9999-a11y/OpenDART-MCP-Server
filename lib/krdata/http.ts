@@ -1,7 +1,8 @@
 // 국내 공공 금융데이터(ECOS·FISIS·공공데이터포털) 공통 HTTP 유틸
 // 키는 Vercel 환경변수로만 받는다. 이 저장소는 공개 저장소이므로 키를 코드에 넣지 않는다.
 
-const DEFAULT_TIMEOUT = 20000;
+// 재시도 포함 60초(Vercel maxDuration) 안에 끝나도록: 15s x 3회 + 0.8s + 1.6s = 47.4s
+const DEFAULT_TIMEOUT = 15000;
 const RETRY_DELAYS = [800, 1600, 3200];
 
 export type EnvKeyName = "ECOS_API_KEY" | "FISIS_API_KEY" | "DATA_GO_KR_API_KEY";

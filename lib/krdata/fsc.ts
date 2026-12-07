@@ -39,7 +39,7 @@ async function fscPage(
   url.searchParams.set("pageNo", String(pageNo));
   for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== "") url.searchParams.set(k, v);
 
-  const { status, text } = await fetchText(url.toString(), SRC, { timeout: 25000 });
+  const { status, text } = await fetchText(url.toString(), SRC, { timeout: 18000 });
   const xmlErr = parseError(text);
   if (xmlErr) throw new SourceError(SRC, `${servicePath}/${operation}: ${xmlErr}`);
   if (status >= 400) {

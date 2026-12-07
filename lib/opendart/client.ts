@@ -2,10 +2,14 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { checkResponse, OpenDartNetworkError } from "./errors";
 
 const BASE_URL = "https://opendart.fss.or.kr/api";
-const DEFAULT_TIMEOUT = 30000;
-const BINARY_TIMEOUT = 55000;
+// Vercel 함수는 60초(vercel.json maxDuration)에 강제 종료된다. 재시도까지 합친 전체 대기시간이
+// 그 안에 끝나야 Bad Gateway 대신 원인이 담긴 오류 메시지가 돌아간다.
+//   JSON:   15s x 3회 + 1s + 2s = 48s
+//   원문(zip): 25s x 2회 + 1s     = 51s
+const DEFAULT_TIMEOUT = 15000;
+const BINARY_TIMEOUT = 25000;
 const DEFAULT_RETRIES = 2;
-const BINARY_RETRIES = 3;
+const BINARY_RETRIES = 1;
 const RETRY_DELAYS = [1000, 2000, 4000];
 
 // The connection URL's ?opendart_key= must stay scoped to its own request.
@@ -58,7 +62,7 @@ async function fetchWithRetry(
       }
       return response;
     } catch (err) {
-      if (err instanceof DOMException && err.name === "AbortError") {
+      if (err instanceof DOMException && (err.name === "TimeoutError" || err.name === "AbortError")) {
         lastError = new OpenDartNetworkError("timeout", endpoint, attempt + 1, retries + 1);
       } else if (err instanceof TypeError) {
         lastError = new OpenDartNetworkError("network", endpoint, attempt + 1, retries + 1);
